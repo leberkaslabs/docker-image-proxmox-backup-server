@@ -10,12 +10,6 @@ install -d -o backup -g backup -m 0700 /var/log/proxmox-backup
 # recycle lock files left behind by an unclean shutdown
 rm -f /etc/proxmox-backup/.*.lck /etc/proxmox-backup/*.lock
 
-if [[ ! -e /etc/proxmox-backup/csrf.key ]] && [[ ! -e /etc/proxmox-backup/.initialized ]]; then
-  echo "[API] seeding /etc/proxmox-backup with default configuration"
-  cp -a /etc/proxmox-backup-default/. /etc/proxmox-backup/
-  touch /etc/proxmox-backup/.initialized
-fi
-
 for mp in /etc/proxmox-backup /var/lib/proxmox-backup /var/log/proxmox-backup; do
   if ! mountpoint -q "$mp"; then
     echo "[API] warning: '$mp' is not a volume, data will be lost when the container is recreated"
